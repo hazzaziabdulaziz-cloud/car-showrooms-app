@@ -107,7 +107,7 @@ class _ShowroomPlatformAppState extends State<ShowroomPlatformApp> {
     return MaterialApp(
       navigatorKey: _navKey,
       debugShowCheckedModeBanner: false,
-      title: 'شاري',
+      title: 'طارة',
       builder: (context, child) => Directionality(
         textDirection: TextDirection.rtl,
         child: child ?? const SizedBox.shrink(),
@@ -174,7 +174,7 @@ class _ShowroomPlatformAppState extends State<ShowroomPlatformApp> {
             ),
             const SizedBox(width: 10),
             const Text(
-              'شاري',
+              'طارة',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFFC5A059), letterSpacing: 0.2),
             ),
             const SizedBox(width: 8),

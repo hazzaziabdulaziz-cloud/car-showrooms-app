@@ -183,7 +183,7 @@ exports.paymentSplitWebhook = onRequest({ region: REGION }, async (req, res) => 
 
   const vat = (Number(commissionTotal || 50) * 15) / 115;
   const qr = generateZatcaQrBase64(
-    "منصة شاري للوساطة التقنية",
+    "منصة طارة للوساطة التقنية",
     process.env.ZATCA_VAT_NUMBER || "300000000000003",
     new Date().toISOString(),
     commissionTotal || 50,

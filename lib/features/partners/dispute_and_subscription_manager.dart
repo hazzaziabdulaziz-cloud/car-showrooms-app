@@ -12,7 +12,7 @@ class SubscriptionAndAntiBypassGuard {
 
   static String maskedShowroomContact(String phone, {required bool isOrderConfirmed}) {
     if (isOrderConfirmed) return phone;
-    return 'يظهر الرقم المباشر بعد تأكيد الحجز داخل شاري';
+    return 'يظهر الرقم المباشر بعد تأكيد الحجز داخل طارة';
   }
 }
 

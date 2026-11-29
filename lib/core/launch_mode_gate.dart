@@ -51,7 +51,7 @@ class _StealthFoundingGateState extends State<StealthFoundingGate> {
     try {
       await FirebaseFirestore.instance.collection('waitlist_leads').add({
         'phone': phone,
-        'coupon_code': 'SHARI50',
+        'coupon_code': 'TARAH50',
         'created_at': FieldValue.serverTimestamp(),
       });
       if (mounted) {
@@ -98,7 +98,7 @@ class _StealthFoundingGateState extends State<StealthFoundingGate> {
                         ),
                         const SizedBox(height: 14),
                         const Text(
-                          'بوابة الشركاء المؤسسين — منصة شاري',
+                          'بوابة الشركاء المؤسسين — منصة طارة',
                           textAlign: TextAlign.center,
                           style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFFC5A059)),
                         ),
@@ -156,12 +156,12 @@ class _StealthFoundingGateState extends State<StealthFoundingGate> {
                         ),
                         const SizedBox(height: 6),
                         const Text(
-                          'سجّل رقم جوالك ليصلك تنبيه لحظة الافتتاح + كود خصم 50 ر.س على أول فحص (SHARI50).',
+                          'سجّل رقم جوالك ليصلك تنبيه لحظة الافتتاح + كود خصم 50 ر.س على أول فحص (TARAH50).',
                           style: TextStyle(fontSize: 12.5, color: Color(0xFF475467)),
                         ),
                         const SizedBox(height: 10),
                         if (_joinedWaitlist)
-                          const Text('تم تسجيلك في قائمة الانتظار بنجاح! كودك المحجوز: SHARI50', style: TextStyle(color: Color(0xFF067647), fontWeight: FontWeight.w700))
+                          const Text('تم تسجيلك في قائمة الانتظار بنجاح! كودك المحجوز: TARAH50', style: TextStyle(color: Color(0xFF067647), fontWeight: FontWeight.w700))
                         else
                           Row(
                             children: [

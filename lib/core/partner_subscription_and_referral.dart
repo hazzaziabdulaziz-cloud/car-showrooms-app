@@ -55,6 +55,36 @@ class PartnerSubscriptionAndReferral {
     });
     return true;
   }
+
+
+  /// قيد مكافأة الإحالة (20 ر.س) عند إكمال تسجيل وتوثيق فاحص أو سطحة بكود إحالة
+  static Future<bool> creditPartnerRegistrationReferral({
+    required String collectionName, // 'inspectors' أو 'tow_drivers'
+    required String docId,
+  }) async {
+    final ref = _fs.collection(collectionName).doc(docId);
+    final snap = await ref.get();
+    final d = snap.data();
+    if (d == null) return false;
+    final refCode = (d['referral_code'] ?? '').toString().trim();
+    if (refCode.isEmpty || d['is_verified'] != true || d['referral_paid'] == true) {
+      return false;
+    }
+    await ref.update({
+      'referral_paid': true,
+      'referral_paid_at': FieldValue.serverTimestamp(),
+    });
+    await _fs.collection('ledger_entries').add({
+      'type': 'partner_referral_bonus',
+      'referral_code': refCode,
+      'partner_collection': collectionName,
+      'partner_doc_id': docId,
+      'amount': PricingRules.showroomReferralReward,
+      'note': 'مكافأة إحالة شريك موثّق (20 ر.س)',
+      'created_at': FieldValue.serverTimestamp(),
+    });
+    return true;
+  }
 }
 
 class PartnerLaunchPlanBanner extends StatelessWidget {
@@ -72,7 +102,7 @@ class PartnerLaunchPlanBanner extends StatelessWidget {
             ? d['inspectors_paid_enabled'] == true
             : d['towing_paid_enabled'] == true;
         final text = partnerType == 'showroom'
-            ? 'شارك كود إحالة معرضك مع المعارض المجاورة واربح 20 ر.س رصيداً عن كل معرض موثّق يرفع 5 سيارات.'
+            ? 'شارك كود الإحالة الخاص بك واربح 20 ر.س عند استخدامه من أي معرض أو فاحص أو سطحة وإكمال التسجيل والتوثيق بنجاح.'
             : !paid
                 ? 'فترة الإطلاق: التسجيل والاشتراك الشهري مجاني 100% حالياً (حصتك 80% صافية من كل طلب).'
             : (partnerType == 'inspector'
@@ -97,14 +127,14 @@ class PartnerLaunchPlanBanner extends StatelessWidget {
                 builder: (ctx) {
                   final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
                   if (uid.isEmpty) return const SizedBox.shrink();
-                  final myCode = 'SHARI-${uid.substring(0, uid.length >= 6 ? 6 : uid.length).toUpperCase()}';
+                  final myCode = 'TARAH-${uid.substring(0, uid.length >= 6 ? 6 : uid.length).toUpperCase()}';
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Row(
                       children: [
                         Expanded(
                           child: Text(
-                            'كود الإحالة الخاص بك: $myCode (مكافأة 20 ر.س لكل معرض موثّق يرفع 5 سيارات)',
+                            'كود الإحالة الخاص بك: $myCode (20 ر.س عند استخدام الكود من فاحص أو سطحة أو معرض وإكمال التسجيل بنجاح)',
                             style: const TextStyle(fontSize: 11.5, color: Color(0xFF7A540E), fontWeight: FontWeight.w700),
                           ),
                         ),

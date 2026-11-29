@@ -88,7 +88,7 @@ class _OrderTrackingSheetState extends State<OrderTrackingSheet> {
     }
     final digits = InputSanitizer.cleanSaudiPhone(phone);
     final intl = digits.startsWith('05') ? '966${digits.substring(1)}' : digits;
-    final text = Uri.encodeComponent('السلام عليكم، بخصوص الحجز رقم $orderCode للسيارة $carTitle عبر تطبيق شاري.');
+    final text = Uri.encodeComponent('السلام عليكم، بخصوص الحجز رقم $orderCode للسيارة $carTitle عبر تطبيق طارة.');
     final uri = Uri.parse(intl.isNotEmpty ? 'https://wa.me/$intl?text=$text' : 'https://wa.me/?text=$text');
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
@@ -607,7 +607,7 @@ class _OrderTrackingSheetState extends State<OrderTrackingSheet> {
                             children: [
                               Icon(Icons.verified, color: LuxuryColors.gold, size: 18),
                               SizedBox(width: 6),
-                              Text('تقرير الفحص المعتمد من شاري', style: TextStyle(fontWeight: FontWeight.w800, color: LuxuryColors.navy, fontSize: 13.5)),
+                              Text('تقرير الفحص المعتمد من طارة', style: TextStyle(fontWeight: FontWeight.w800, color: LuxuryColors.navy, fontSize: 13.5)),
                             ],
                           ),
                           const Divider(height: 16),

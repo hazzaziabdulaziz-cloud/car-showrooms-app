@@ -813,7 +813,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                 spacing: 8,
                 children: [
                   _roleButton(0, 'إدارة معرضي والمخزون'),
-                  _roleButton(3, 'صندوق حجوزات شاري'),
+                  _roleButton(3, 'صندوق حجوزات طارة'),
                 ],
               ),
               const SizedBox(height: 16),
@@ -979,7 +979,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                     controller: _srCrCtrl,
                     keyboardType: TextInputType.number,
                     decoration: luxuryInput('السجل التجاري أو الرقم الموحد (700)'),
-                    validator: SecurityGuard.validateCrNumber,
+                    validator: (v) => (v == null || v.trim().isEmpty) ? null : SecurityGuard.validateCrNumber(v),
                   ),
                 ),
               ],
@@ -1007,7 +1007,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                   child: TextFormField(
                     controller: _srAddressCtrl,
                     decoration: luxuryInput('العنوان الوطني المختصر'),
-                    validator: (v) => SecurityGuard.validateRequiredText(v, 'العنوان الوطني', min: 4, max: 12),
+                    validator: (v) => SecurityGuard.validateRequiredText(v, 'رابط خرائط قوقل', min: 6, max: 300),
                   ),
                 ),
               ],
@@ -2403,7 +2403,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                   activeColor: LuxuryColors.navy,
                   contentPadding: EdgeInsets.zero,
                   title: const Text(
-                    'أتعهد أمام الله ثم أمام منصة «شاري» بتصوير السيارة 4 صور واضحة قبل التحميل، وأقرّ بأنني بمجرد قبول هذا الطلب أتحمل كامل المسؤولية النظامية والمالية عن أي مشكلة أو تأخير أو ضرر أو عطل يحدث للسيارة أثناء التحميل والنقل وحتى تسليمها للمشتري، مع إخلاء مسؤولية «شاري» كوسيط تقني.',
+                    'أتعهد أمام الله ثم أمام منصة «طارة» بتصوير السيارة 4 صور واضحة قبل التحميل، وأقرّ بأنني بمجرد قبول هذا الطلب أتحمل كامل المسؤولية النظامية والمالية عن أي مشكلة أو تأخير أو ضرر أو عطل يحدث للسيارة أثناء التحميل والنقل وحتى تسليمها للمشتري، مع إخلاء مسؤولية «طارة» كوسيط تقني.',
                     style: TextStyle(fontSize: 12, height: 1.45, fontWeight: FontWeight.w600),
                   ),
                   onChanged: (v) => setDlgState(() => agreed = v ?? false),
