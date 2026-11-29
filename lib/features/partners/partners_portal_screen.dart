@@ -1581,7 +1581,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-          const PartnerLaunchPlanBanner(partnerType: 'showroom'),
+          
               const Row(
                 children: [
                   Icon(Icons.workspace_premium, color: LuxuryColors.gold, size: 20),
@@ -1589,6 +1589,8 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                   Text('باقة اشتراك المعرض وسياسة الأولوية', style: TextStyle(color: LuxuryColors.gold, fontWeight: FontWeight.w800, fontSize: 14)),
                 ],
               ),
+                const SizedBox(height: 14),
+                const PartnerLaunchPlanBanner(partnerType: 'showroom'),
               FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: LuxuryColors.gold, foregroundColor: LuxuryColors.navy, padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6)),
                 onPressed: _openSubscriptionDialog,
@@ -1973,7 +1975,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
               children: [
                 const Text('تسجيل فاحص سيارات مستقل ومعتمد', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: LuxuryColors.navy)),
                 const SizedBox(height: 4),
-                const Text('يخضع كل فاحص لمراجعة وتوثيق إدارة معرضي قبل استقبال طلبات الفحص المدفوعة.', style: TextStyle(fontSize: 12.5, color: LuxuryColors.textSecondary)),
+                const Text('يخضع كل فاحص لمراجعة وتوثيق إدارة طارة قبل استقبال طلبات الفحص المدفوعة.', style: TextStyle(fontSize: 12.5, color: LuxuryColors.textSecondary)),
                 const SizedBox(height: 18),
                 Row(
                   children: [
@@ -2011,12 +2013,14 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                 const Divider(height: 28),
                 Row(
                   children: [
-          const PartnerLaunchPlanBanner(partnerType: 'inspector'),
+          
                     Expanded(child: _bankDropdown(_inspBankCtrl, 'اسم البنك')),
                     const SizedBox(width: 12),
                     Expanded(flex: 2, child: TextFormField(controller: _inspIbanCtrl, decoration: luxuryInput('الآيبان لتحويل أتعاب الفحص (SA + 22 رقماً)'), validator: IbanValidator.validateSaudiIban)),
                   ],
                 ),
+                const SizedBox(height: 14),
+                const PartnerLaunchPlanBanner(partnerType: 'inspector'),
                 const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,
