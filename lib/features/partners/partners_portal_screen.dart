@@ -962,7 +962,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
           children: [
             const Text('الخطوة 1: تسجيل وتوثيق معرضك أو وكالتك', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: LuxuryColors.navy)),
             const SizedBox(height: 4),
-            const Text('أرفق شهادة الآيبان من تطبيق بنكك لمطابقتها مع السجل التجاري وتفعيل شارة التوثيق مجاناً.', style: TextStyle(fontSize: 13, color: LuxuryColors.textSecondary)),
+            const Text('سجّل معرضك مجاناً خلال 30 ثانية — السجل التجاري والآيبان اختياريان الآن.', style: TextStyle(fontSize: 13, color: LuxuryColors.textSecondary)),
             const SizedBox(height: 18),
             Row(
               children: [
@@ -978,7 +978,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                   child: TextFormField(
                     controller: _srCrCtrl,
                     keyboardType: TextInputType.number,
-                    decoration: luxuryInput('السجل التجاري أو الرقم الموحد (700)'),
+                    decoration: luxuryInput('السجل التجاري / 700 (اختياري)'),
                     validator: (v) => (v == null || v.trim().isEmpty) ? null : SecurityGuard.validateCrNumber(v),
                   ),
                 ),
@@ -1006,7 +1006,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _srAddressCtrl,
-                    decoration: luxuryInput('العنوان الوطني المختصر'),
+                    decoration: luxuryInput('رابط خرائط قوقل للمعرض *'),
                     validator: (v) => SecurityGuard.validateRequiredText(v, 'رابط خرائط قوقل', min: 6, max: 300),
                   ),
                 ),
@@ -1045,7 +1045,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
               validator: (v) => SecurityGuard.validateRequiredText(v, 'رقم الجوال', min: 9, max: 15),
             ),
             const Divider(height: 28),
-            const Text('الحساب البنكي الرسمي وشهادة الآيبان (باسم المعرض)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: LuxuryColors.navy)),
+            const Text('الحساب البنكي (اختياري للمعارض)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: LuxuryColors.navy)),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -1073,7 +1073,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
               label: Text(
                 _uploadingIbanCert
                     ? 'جاري رفع شهادة الآيبان...'
-                    : (_srIbanCertUrl.isNotEmpty ? 'تم إرفاق شهادة الآيبان ✓ (اضغط للاستبدال)' : 'إرفاق صورة شهادة الآيبان من تطبيق البنك (إلزامي)'),
+                    : (_srIbanCertUrl.isNotEmpty ? 'تم إرفاق شهادة الآيبان ✓ (اضغط للاستبدال)' : 'إرفاق صورة شهادة الآيبان (اختياري)'),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
