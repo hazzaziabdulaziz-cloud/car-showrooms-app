@@ -709,7 +709,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  _roleButton(0, isAdmin ? 'توثيق وتسجيل المعارض' : 'إدارة معرضي'),
+                  _roleButton(0, isAdmin ? 'توثيق وتسجيل المعارض' : 'إدارة طارة'),
                   if (isAdmin) _roleButton(2, 'إضافة سيارة (لأي معرض)'),
                   if (isAdmin) _roleButton(9, 'مركز النزاعات'),
                   if (isAdmin) _roleButton(10, 'المالية والإحصائيات'),
@@ -812,7 +812,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
               Wrap(
                 spacing: 8,
                 children: [
-                  _roleButton(0, 'إدارة معرضي والمخزون'),
+                  _roleButton(0, 'إدارة طارة والمخزون'),
                   _roleButton(3, 'صندوق حجوزات طارة'),
                 ],
               ),
@@ -1055,8 +1055,8 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                   flex: 2,
                   child: TextFormField(
                     controller: _srIbanCtrl,
-                    decoration: luxuryInput('رقم الآيبان الرسمي (SA + 22 رقماً)'),
-                    validator: IbanValidator.validateSaudiIban,
+                    decoration: luxuryInput('رقم الآيبان (اختياري الآن)'),
+                    validator: (v) => (v == null || v.trim().isEmpty) ? null : IbanValidator.validateSaudiIban(v),
                   ),
                 ),
               ],
@@ -1590,7 +1590,6 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                 ],
               ),
                 const SizedBox(height: 14),
-                const PartnerLaunchPlanBanner(partnerType: 'showroom'),
               FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: LuxuryColors.gold, foregroundColor: LuxuryColors.navy, padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6)),
                 onPressed: _openSubscriptionDialog,
@@ -2016,11 +2015,10 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
           
                     Expanded(child: _bankDropdown(_inspBankCtrl, 'اسم البنك')),
                     const SizedBox(width: 12),
-                    Expanded(flex: 2, child: TextFormField(controller: _inspIbanCtrl, decoration: luxuryInput('الآيبان لتحويل أتعاب الفحص (SA + 22 رقماً)'), validator: IbanValidator.validateSaudiIban)),
+                    Expanded(flex: 2, child: TextFormField(controller: _inspIbanCtrl, decoration: luxuryInput('الآيبان لتحويل الأتعاب (اختياري الآن)'), validator: (v) => (v == null || v.trim().isEmpty) ? null : IbanValidator.validateSaudiIban(v))),
                   ],
                 ),
                 const SizedBox(height: 14),
-                const PartnerLaunchPlanBanner(partnerType: 'inspector'),
                 const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,
@@ -2662,7 +2660,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
               children: [
                 Expanded(child: _bankDropdown(_towBankCtrl, 'اسم البنك')),
                 const SizedBox(width: 12),
-                Expanded(flex: 2, child: TextFormField(controller: _towIbanCtrl, decoration: luxuryInput('رقم الآيبان الرسمي (SA + 22 رقماً)'), validator: IbanValidator.validateSaudiIban)),
+                Expanded(flex: 2, child: TextFormField(controller: _towIbanCtrl, decoration: luxuryInput('رقم الآيبان (اختياري الآن)'), validator: (v) => (v == null || v.trim().isEmpty) ? null : IbanValidator.validateSaudiIban(v))),
               ],
             ),
             const SizedBox(height: 10),
