@@ -962,7 +962,7 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
           children: [
             const Text('الخطوة 1: تسجيل وتوثيق معرضك أو وكالتك', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: LuxuryColors.navy)),
             const SizedBox(height: 4),
-            const Text('سجّل معرضك مجاناً خلال 30 ثانية — السجل التجاري والآيبان اختياريان الآن.', style: TextStyle(fontSize: 13, color: LuxuryColors.textSecondary)),
+            const Text('سجّل معرضك بالسجل التجاري مجاناً خلال 30 ثانية — الآيبان اختياري للمعارض.', style: TextStyle(fontSize: 13, color: LuxuryColors.textSecondary)),
             const SizedBox(height: 18),
             Row(
               children: [
@@ -978,8 +978,8 @@ class _PartnersPortalScreenState extends State<PartnersPortalScreen> {
                   child: TextFormField(
                     controller: _srCrCtrl,
                     keyboardType: TextInputType.number,
-                    decoration: luxuryInput('السجل التجاري / 700 (اختياري)'),
-                    validator: (v) => (v == null || v.trim().isEmpty) ? null : SecurityGuard.validateCrNumber(v),
+                    decoration: luxuryInput('السجل التجاري أو الرقم الموحد (700)'),
+                    validator: SecurityGuard.validateCrNumber,
                   ),
                 ),
               ],
